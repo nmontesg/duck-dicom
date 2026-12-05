@@ -27,8 +27,25 @@ query II
 SELECT
 	dicom_content->>'$.0020000E.Value[0]' AS series_instance_uid,
 	list_contains(
-		json_keys(dicom_aggr(dicom_content)), '00080018')
-	AS has_sop_instance_uid
+		json_keys(any_value(dicom_content)), '00080018'
+	) AS has_sop_instance_uid
+FROM read_dicom('test/test_data/garage_data/**')
+GROUP BY 1
+ORDER BY 1;
+----
+1.2.826.0.1.3680043.8.1055.1.20111103111148288.94019146.71622702	true
+1.2.826.0.1.3680043.8.1055.1.20111103111153403.39691445.89792679	true
+1.2.826.0.1.3680043.8.1055.1.20111103111157341.71737845.59538788	true
+1.2.826.0.1.3680043.8.1055.1.20111103111201370.72665630.67534267	true
+1.2.826.0.1.3680043.8.1055.1.20111103111204584.92619625.78204558	true
+1.2.826.0.1.3680043.8.1055.1.20111103111208937.49685336.24517034	true
+
+query II
+SELECT
+	dicom_content->>'$.0020000E.Value[0]' AS series_instance_uid,
+	list_contains(
+		json_keys(dicom_aggr(dicom_content)), '00080018'
+	) AS has_sop_instance_uid
 FROM read_dicom('test/test_data/garage_data/**')
 GROUP BY 1
 ORDER BY 1;
@@ -45,8 +62,25 @@ query II
 SELECT
 	dicom_content->>'$.0020000E.Value[0]' AS series_instance_uid,
 	list_contains(
-		json_keys(dicom_aggr(dicom_content)), '00200032')
-	AS has_image_position_patient
+		json_keys(any_value(dicom_content)), '00200032'
+	) AS has_image_position_patient
+FROM read_dicom('test/test_data/garage_data/**')
+GROUP BY 1
+ORDER BY 1;
+----
+1.2.826.0.1.3680043.8.1055.1.20111103111148288.94019146.71622702	true
+1.2.826.0.1.3680043.8.1055.1.20111103111153403.39691445.89792679	true
+1.2.826.0.1.3680043.8.1055.1.20111103111157341.71737845.59538788	true
+1.2.826.0.1.3680043.8.1055.1.20111103111201370.72665630.67534267	true
+1.2.826.0.1.3680043.8.1055.1.20111103111204584.92619625.78204558	true
+1.2.826.0.1.3680043.8.1055.1.20111103111208937.49685336.24517034	true
+
+query II
+SELECT
+	dicom_content->>'$.0020000E.Value[0]' AS series_instance_uid,
+	list_contains(
+		json_keys(dicom_aggr(dicom_content)), '00200032'
+	) AS has_image_position_patient
 FROM read_dicom('test/test_data/garage_data/**')
 GROUP BY 1
 ORDER BY 1;
@@ -81,8 +115,20 @@ query II
 SELECT
 	dicom_content->>'$.0020000D.Value[0]' AS study_instance_uid,
 	list_contains(
-		json_keys(dicom_aggr(dicom_content)), '0020000E')
-	AS has_series_instance_uid
+		json_keys(any_value(dicom_content)), '0020000E'
+	) AS has_series_instance_uid
+FROM read_dicom('test/test_data/garage_data/**')
+GROUP BY 1
+ORDER BY 1;
+----
+1.2.826.0.1.3680043.8.1055.1.20111103111148288.98361414.79379639	true
+
+query II
+SELECT
+	dicom_content->>'$.0020000D.Value[0]' AS study_instance_uid,
+	list_contains(
+		json_keys(dicom_aggr(dicom_content)), '0020000E'
+	) AS has_series_instance_uid
 FROM read_dicom('test/test_data/garage_data/**')
 GROUP BY 1
 ORDER BY 1;
@@ -94,14 +140,27 @@ query II
 SELECT
 	dicom_content->>'$.0020000D.Value[0]' AS study_instance_uid,
 	list_contains(
-		json_keys(dicom_aggr(dicom_content)), '0008103E')
-	AS has_series_description
+		json_keys(any_value(dicom_content)), '0008103E'
+	) AS has_series_description
+FROM read_dicom('test/test_data/garage_data/**')
+GROUP BY 1
+ORDER BY 1;
+----
+1.2.826.0.1.3680043.8.1055.1.20111103111148288.98361414.79379639	true
+
+query II
+SELECT
+	dicom_content->>'$.0020000D.Value[0]' AS study_instance_uid,
+	list_contains(
+		json_keys(dicom_aggr(dicom_content)), '0008103E'
+	) AS has_series_description
 FROM read_dicom('test/test_data/garage_data/**')
 GROUP BY 1
 ORDER BY 1;
 ----
 1.2.826.0.1.3680043.8.1055.1.20111103111148288.98361414.79379639	false
 
+# aggregating and extracting study description
 query II
 SELECT
 	dicom_content->>'$.0020000D.Value[0]' AS study_instance_uid,
