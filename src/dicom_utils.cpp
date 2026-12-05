@@ -22,7 +22,7 @@ void DuckDBDicomUtils::ParseQueryMatchKeys(const Value &input_query, QueryDicomB
 		string val = struct_children[1].ToString();
 
 		const string overrideKey = key + "=" + val;
-		bind_data.query.push_back(overrideKey.c_str());
+		bind_data.query.emplace_back(overrideKey.c_str());
 	}
 }
 
@@ -36,7 +36,7 @@ void DuckDBDicomUtils::ParseQueryRetrieveKeys(const Value &input_query, QueryDic
 			continue;
 		}
 		const string retrieveKey = StringValue::Get(element);
-		bind_data.query.push_back(retrieveKey.c_str());
+		bind_data.query.emplace_back(retrieveKey.c_str());
 	}
 }
 
@@ -91,6 +91,54 @@ vector<string> DuckDBDicomUtils::GetCharacterSets(DcmDataset *ds) {
 	}
 
 	return all_charsets;
+}
+
+boost::json::value DuckDBDicomUtils::ParseDicomJson(const std::string &dcm_json) {
+	boost::system::error_code ec;
+	boost::json::value dsJson = boost::json::parse(dcm_json, ec);
+	if (ec) {
+		throw InvalidInputException("Parsing of dicom-json string failed: " + ec.message());
+	}
+	return dsJson;
+}
+
+std::vector<std::string> DuckDBDicomUtils::GetTopLevelKeys(const boost::json::value &val) {
+	if (!val.is_object()) {
+		throw InvalidInputException("No top-level keys found in JSON value.");
+	}
+
+	std::vector<std::string> keys;
+	for (const auto &kv : val.get_object()) {
+		keys.push_back(kv.key());
+	}
+	return keys;
+}
+
+bool DuckDBDicomUtils::IsJsonContentEqual(const boost::json::value &ref, const boost::json::value &input,
+                                          const std::string &current_path) {
+	boost::system::error_code ec;
+	ref.find_pointer(current_path, ec);
+	if (ec) {
+		throw InvalidInputException("Path " + current_path + " does not exist in input");
+	}
+	boost::json::value ref_at_pointer = ref.at_pointer(current_path);
+
+	// if the path does not exist at the input, then return False
+	input.find_pointer(current_path, ec);
+	if (ec) {
+		return false;
+	}
+	return ref.at_pointer(current_path) == input.at_pointer(current_path);
+}
+
+void DuckDBDicomUtils::PruneDicomJson(boost::json::value &accumulator, const boost::json::value &input) {
+	std::vector<std::string> top_level_keys = GetTopLevelKeys(accumulator);
+	for (const auto &k : top_level_keys) {
+		bool is_equal = IsJsonContentEqual(accumulator, input, "/" + k);
+		if (!is_equal) {
+			accumulator.get_object().erase(k);
+		}
+	}
 }
 
 } // namespace duckdb

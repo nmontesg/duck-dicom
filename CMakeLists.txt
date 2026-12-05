@@ -10,12 +10,13 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(
   Boost
-  COMPONENTS algorithm locale
+  COMPONENTS algorithm json locale
   REQUIRED)
 find_package(CURL)
 find_package(DCMTK REQUIRED)
 
-link_libraries(Boost::algorithm Boost::locale CURL::libcurl DCMTK::DCMTK)
+link_libraries(Boost::algorithm Boost::json Boost::locale CURL::libcurl
+               DCMTK::DCMTK)
 
 set(EXTENSION_NAME ${TARGET_NAME}_extension)
 set(LOADABLE_EXTENSION_NAME ${TARGET_NAME}_loadable_extension)
@@ -29,6 +30,7 @@ endif()
 include_directories(src/include)
 
 set(EXTENSION_SOURCES
+    src/dicom_aggr.cpp
     src/dicom_extension.cpp
     src/dicom_query.cpp
     src/dicom_read.cpp

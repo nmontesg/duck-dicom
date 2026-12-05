@@ -1,6 +1,7 @@
 #pragma once
 
-#include "duckdb.hpp" // IWYU pragma: keep
+#include "boost/json.hpp" // IWYU pragma: keep
+#include "duckdb.hpp"     // IWYU pragma: keep
 #include "dicom_query.hpp"
 #include "duckdb/catalog/catalog_transaction.hpp"
 #include "duckdb/main/secret/secret_manager.hpp"
@@ -119,6 +120,12 @@ public:
 	}
 
 	static vector<string> GetCharacterSets(DcmDataset *);
+
+	// dicom-json helper functions
+	static boost::json::value ParseDicomJson(const std::string &);
+	static std::vector<std::string> GetTopLevelKeys(const boost::json::value &);
+	static bool IsJsonContentEqual(const boost::json::value &, const boost::json::value &, const std::string &);
+	static void PruneDicomJson(boost::json::value &, const boost::json::value &);
 };
 
 } // namespace duckdb

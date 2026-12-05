@@ -1,6 +1,7 @@
 #define DUCKDB_EXTENSION_MAIN
 
 #include "duckdb.hpp" // IWYU pragma: keep
+#include "dicom_aggr.hpp"
 #include "dicom_extension.hpp"
 #include "dicom_query.hpp"
 #include "dicom_read.hpp"
@@ -28,6 +29,9 @@ static void LoadInternal(ExtensionLoader &loader) {
 
 	// Dicom Retrieve function
 	RegisterDicomRetrieve(loader);
+
+	// Dicom-JSON aggregation function
+	RegisterDicomAggr(loader);
 }
 
 void DicomExtension::Load(ExtensionLoader &loader) {
@@ -42,7 +46,7 @@ std::string DicomExtension::Version() const {
 #ifdef EXT_VERSION_DICOM
 	return EXT_VERSION_DICOM;
 #else
-	return "1.1.0";
+	return "1.2.0";
 #endif
 }
 

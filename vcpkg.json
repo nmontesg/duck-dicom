@@ -1,6 +1,7 @@
 {
   "dependencies": [
     "boost-algorithm",
+    { "name": "boost-json", "version>=": "1.92.0" },
     { "name": "boost-locale", "features": ["icu"], "version>=": "1.92.0" },
     "curl",
     { "name": "dcmtk", "features": ["openssl"] }

@@ -1,4 +1,3 @@
-<!-- markdownlint-disable MD041 -->
 # DICOM extension for DuckDB
 
 ![GitHub Tag](https://img.shields.io/github/v/tag/nmontesg/duck-dicom)
@@ -15,7 +14,7 @@ JSON format.
 ## Features
 
 * **Import medical image data directly into DuckDB**: The `read_dicom` function imports DICOM files in JSON format
-  directly into DuckDB.
+  directly into DuckDB, and aggregate their content into series and studies.
 
 * **Work with DICOM tags**: The `DICOM_TAG` type and several scalar functions parse DICOM tags and transform them for
   presentation-ready reports.

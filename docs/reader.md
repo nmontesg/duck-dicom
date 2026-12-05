@@ -1,4 +1,3 @@
-<!-- markdownlint-disable MD041 -->
 # Reader function
 
 ## `read_dicom`
