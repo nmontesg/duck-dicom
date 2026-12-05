@@ -75,7 +75,7 @@ unique_ptr<FunctionData> QueryDicomFuncBind(ClientContext &context, TableFunctio
 	}
 
 	string qr_key = "QueryRetrieveLevel=" + StringUtil::Upper(result->query_retrieve_level);
-	result->query.push_back(qr_key.c_str());
+	result->query.emplace_back(qr_key.c_str());
 
 	if (use_secret) {
 		DuckDBDicomUtils::GetSecretParams<QueryDicomBindData>(context, secret_name, *result);
